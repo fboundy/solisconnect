@@ -174,7 +174,7 @@ class SolisDerivedSensor(RestoreSensor, SensorEntity):
             # set after
             if 35000 in self._register:
                 protocol_version, model_description = decode_inverter_model(new_value)
-                self.base_sensor.controller._sw_version = protocol_version
+                self.base_sensor.controller._sw_version = str(protocol_version)  # device registry rejects int
                 ## self.base_sensor.controller._model = model_description
                 new_value = model_description + f"(Protocol {protocol_version})"
 
